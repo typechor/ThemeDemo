@@ -80,7 +80,7 @@
                 );
             }
 
-            showMessage(result.message || '操作成功，正在刷新页面。');
+            // showMessage(result.message || '操作成功，正在刷新页面。');
 
             window.location.reload();
         } catch (error) {

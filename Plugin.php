@@ -571,13 +571,6 @@ class Plugin implements PluginInterface
                     </button>
                 </div>
 
-                <div class="themedemo-current">
-                    <span class="themedemo-current-label">当前主题</span>
-                    <span class="themedemo-current-name">
-                        <?php echo self::escape($previewTheme ?: $currentTheme); ?>
-                    </span>
-                </div>
-
                 <div class="themedemo-list">
                     <?php foreach ($themes as $theme): ?>
                         <?php
