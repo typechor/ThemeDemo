@@ -1,0 +1,273 @@
+.themedemo {
+    --themedemo-primary: #0d9488;
+    --themedemo-primary-hover: #0f766e;
+    --themedemo-text: #1e293b;
+    --themedemo-muted: #64748b;
+    --themedemo-border: #e2e8f0;
+    --themedemo-background: #ffffff;
+    --themedemo-hover: #f1f5f9;
+
+    position: fixed;
+    right: max(20px, env(safe-area-inset-right));
+    bottom: max(20px, env(safe-area-inset-bottom));
+    z-index: 999999;
+    font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        "PingFang SC",
+        "Microsoft YaHei",
+        sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--themedemo-text);
+}
+
+.themedemo-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    color: #ffffff;
+    background: var(--themedemo-primary);
+    box-shadow:
+        0 4px 12px rgba(15, 23, 42, 0.15),
+        0 2px 4px rgba(15, 23, 42, 0.08);
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.themedemo-trigger:hover {
+    background: var(--themedemo-primary-hover);
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 20px rgba(15, 23, 42, 0.18),
+        0 3px 6px rgba(15, 23, 42, 0.1);
+}
+
+.themedemo-trigger:focus-visible {
+    outline: 3px solid rgba(13, 148, 136, 0.3);
+    outline-offset: 3px;
+}
+
+.themedemo-panel {
+    position: absolute;
+    right: 0;
+    bottom: 62px;
+    width: 300px;
+    max-width: calc(100vw - 32px);
+    max-height: min(520px, calc(100vh - 110px));
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    background: var(--themedemo-background);
+    border: 1px solid var(--themedemo-border);
+    border-radius: 16px;
+    box-shadow:
+        0 16px 40px rgba(15, 23, 42, 0.13),
+        0 4px 12px rgba(15, 23, 42, 0.06);
+    animation: themedemo-in 0.18s ease-out;
+}
+
+.themedemo-panel[hidden] {
+    display: none;
+}
+
+@keyframes themedemo-in {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.themedemo-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 18px 18px 14px;
+}
+
+.themedemo-title {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.themedemo-subtitle {
+    margin-top: 3px;
+    color: var(--themedemo-muted);
+    font-size: 12px;
+}
+
+.themedemo-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: -3px -5px 0 0;
+    padding: 0;
+    border: none;
+    border-radius: 8px;
+    color: var(--themedemo-muted);
+    background: transparent;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.themedemo-close:hover {
+    color: var(--themedemo-text);
+    background: var(--themedemo-hover);
+}
+
+.themedemo-current {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 0 14px 12px;
+    padding: 10px 12px;
+    border-radius: 9px;
+    background: #f8fafc;
+}
+
+.themedemo-current-label {
+    color: var(--themedemo-muted);
+    font-size: 12px;
+}
+
+.themedemo-current-name {
+    max-width: 170px;
+    overflow: hidden;
+    color: var(--themedemo-primary);
+    font-size: 13px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.themedemo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 0 10px 10px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.themedemo-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 11px;
+    border: none;
+    border-radius: 8px;
+    color: var(--themedemo-text);
+    background: transparent;
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    transition:
+        background 0.15s ease,
+        color 0.15s ease;
+}
+
+.themedemo-item:hover {
+    background: var(--themedemo-hover);
+}
+
+.themedemo-item.is-active {
+    color: var(--themedemo-primary);
+    background: #f0fdfa;
+    font-weight: 600;
+}
+
+.themedemo-item-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.themedemo-check {
+    flex-shrink: 0;
+    margin-left: 10px;
+    font-size: 16px;
+}
+
+.themedemo-reset {
+    flex-shrink: 0;
+    margin: 0 14px 14px;
+    padding: 10px 12px;
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+    color: #dc2626;
+    background: #fffafa;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition:
+        background 0.15s ease,
+        border-color 0.15s ease;
+}
+
+.themedemo-reset:hover {
+    border-color: #fca5a5;
+    background: #fef2f2;
+}
+
+.themedemo-message {
+    padding: 0 14px 12px;
+    color: var(--themedemo-muted);
+    font-size: 12px;
+}
+
+.themedemo-message:empty {
+    display: none;
+}
+
+.themedemo.is-loading {
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+@media (max-width: 480px) {
+    .themedemo {
+        right: max(14px, env(safe-area-inset-right));
+        bottom: max(14px, env(safe-area-inset-bottom));
+    }
+
+    .themedemo-trigger {
+        width: 46px;
+        height: 46px;
+    }
+
+    .themedemo-panel {
+        width: min(300px, calc(100vw - 28px));
+        bottom: 58px;
+        max-height: calc(100dvh - 100px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .themedemo *,
+    .themedemo *::before,
+    .themedemo *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
